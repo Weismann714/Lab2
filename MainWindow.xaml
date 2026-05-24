@@ -1,0 +1,139 @@
+<Window x:Class="WpfExample2.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        Title="Ответ: "
+        Height="520" Width="540"
+        MinWidth="420" MinHeight="460"
+        WindowStartupLocation="CenterScreen"
+        SizeToContent="Height"
+        FontFamily="Segoe UI" FontSize="13">
+
+    <Grid Margin="15">
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+            <RowDefinition Height="Auto"/>
+        </Grid.RowDefinitions>
+
+        <TextBlock Grid.Row="0"
+                   Text="Вычисление двойной суммы (вариант 2)"
+                   FontSize="15" FontWeight="Bold"
+                   Margin="0,0,0,10"/>
+
+        <Border Grid.Row="1"
+                BorderBrush="#CCCCCC" BorderThickness="1"
+                Background="#F7F7F7"
+                Padding="12" Margin="0,0,0,15"
+                CornerRadius="4">
+            <StackPanel HorizontalAlignment="Center">
+                <TextBlock HorizontalAlignment="Center"
+                           FontSize="16"
+                           FontFamily="Cambria Math">
+                    <Run Text="Z = "/>
+                    <Run Text="ΣΣ" FontSize="20"/>
+                    <Run Text=" ( t"/>
+                    <Run Text="i" BaselineAlignment="Superscript" FontSize="11"/>
+                    <Run Text=" · x"/>
+                    <Run Text="i" BaselineAlignment="Superscript" FontSize="11"/>
+                    <Run Text=" + f"/>
+                    <Run Text="j" BaselineAlignment="Superscript" FontSize="11"/>
+                    <Run Text=" · y"/>
+                    <Run Text="j" BaselineAlignment="Superscript" FontSize="11"/>
+                    <Run Text=" ) / ( t · i · j )"/>
+                </TextBlock>
+                <TextBlock HorizontalAlignment="Center"
+                           Text="где i = 1..N,  j = 1..K"
+                           FontStyle="Italic" Foreground="#555555"
+                           Margin="0,6,0,0"/>
+            </StackPanel>
+        </Border>
+
+        <GroupBox Grid.Row="2" Header="Параметры" Padding="10" Margin="0,0,0,12">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                    <RowDefinition Height="Auto"/>
+                </Grid.RowDefinitions>
+                <Grid.ColumnDefinitions>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                    <ColumnDefinition Width="20"/>
+                    <ColumnDefinition Width="Auto"/>
+                    <ColumnDefinition Width="*"/>
+                </Grid.ColumnDefinitions>
+
+                <Label Grid.Row="0" Grid.Column="0"
+                       Content="N (предел i):"
+                       VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="1"
+                         Name="TextN" Text="3"
+                         Margin="5" Padding="4"
+                         VerticalContentAlignment="Center"/>
+
+                <Label Grid.Row="0" Grid.Column="3"
+                       Content="K (предел j):"
+                       VerticalAlignment="Center"/>
+                <TextBox Grid.Row="0" Grid.Column="4"
+                         Name="TextK" Text="3"
+                         Margin="5" Padding="4"
+                         VerticalContentAlignment="Center"/>
+
+                <Label Grid.Row="1" Grid.Column="0"
+                       Content="t (≠ 0):"
+                       VerticalAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="1"
+                         Name="TextT" Text="1,0"
+                         Margin="5" Padding="4"
+                         VerticalContentAlignment="Center"/>
+
+                <Label Grid.Row="1" Grid.Column="3"
+                       Content="x:"
+                       VerticalAlignment="Center"/>
+                <TextBox Grid.Row="1" Grid.Column="4"
+                         Name="TextX" Text="1,0"
+                         Margin="5" Padding="4"
+                         VerticalContentAlignment="Center"/>
+
+                <Label Grid.Row="2" Grid.Column="0"
+                       Content="f:"
+                       VerticalAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="1"
+                         Name="TextF" Text="1,0"
+                         Margin="5" Padding="4"
+                         VerticalContentAlignment="Center"/>
+
+                <Label Grid.Row="2" Grid.Column="3"
+                       Content="y:"
+                       VerticalAlignment="Center"/>
+                <TextBox Grid.Row="2" Grid.Column="4"
+                         Name="TextY" Text="1,0"
+                         Margin="5" Padding="4"
+                         VerticalContentAlignment="Center"/>
+            </Grid>
+        </GroupBox>
+
+        <Button Grid.Row="3"
+                Content="Считать"
+                Width="140" Height="34"
+                HorizontalAlignment="Center"
+                Click="Calc_Click"
+                FontSize="13"/>
+
+        <Border Grid.Row="4"
+                Margin="0,15,0,0"
+                Padding="10"
+                Background="#EEF5FB"
+                BorderBrush="#B8D4E8" BorderThickness="1"
+                CornerRadius="4">
+            <TextBlock Name="ResultText"
+                       Text="Результат появится здесь"
+                       HorizontalAlignment="Center"
+                       FontSize="14" FontWeight="SemiBold"
+                       Foreground="#1F4E79"
+                       TextWrapping="Wrap"/>
+        </Border>
+    </Grid>
+</Window>
